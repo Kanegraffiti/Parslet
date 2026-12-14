@@ -26,6 +26,7 @@ def cli() -> None:
         parser.print_help()
         return
     sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("update", help="Upgrade the installed Parslet package")
 
     run_p = sub.add_parser(
         "run",
@@ -152,6 +153,10 @@ def cli() -> None:
     cache_sub.add_parser("clear", help="Clear cached entries")
 
     args = parser.parse_args()
+    if args.cmd == "update":
+        from .updater import update
+
+        raise SystemExit(update())
     logger = get_parslet_logger("parslet-cli")
     load_plugins()
     logger.info("Plugins loaded")

@@ -1,0 +1,70 @@
+name: Publish Parslet to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to the public Python Package Index
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: parslet-pypi-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Kanegraffiti/Parslet'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - name: Verify release version
+        run: |
+          python - <<'PY'
+          import tomllib
+          from pathlib import Path
+          project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+          assert project["name"] == "parslet"
+          assert project["version"] == "0.6.3"
+          PY
+      - run: python -m build
+      - name: Smoke test the release wheel
+        run: |
+          python -m pip install --find-links dist 'parslet==0.6.3'
+          cd "$RUNNER_TEMP"
+          python -c 'import parslet; assert parslet.__version__ == "0.6.3"'
+          parslet update --help
+      - run: python -m twine check --strict "dist/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parslet-distributions
+          path: |
+            dist/parslet-0.6.3-*.whl
+            dist/parslet-0.6.3.tar.gz
+          if-no-files-found: error
+
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main' && github.repository == 'Kanegraffiti/Parslet'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/parslet/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: parslet-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1

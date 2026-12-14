@@ -27,7 +27,7 @@ except Exception:  # pragma: no cover
 try:
     __version__ = _pkg_version("parslet")
 except Exception:
-    __version__ = "0.6.1"
+    __version__ = "0.6.3"
 
 __all__ = [
     "parslet_task",

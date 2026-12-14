@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.6.3 - 2026-12-14
+
+- Add `parslet update` for standard pip and pipx installations.
+- Preserve direct, editable, and externally managed installations.
 
 - Reworked ``--battery-mode`` into a live battery-aware execution policy with
   normal, low, and critical power bands.
