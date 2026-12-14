@@ -74,6 +74,11 @@ Ready to try it? You can be up and running in less than a minute.
     pip install parslet
     ```
 
+    For releases that include the updater, run `parslet update`. This
+    upgrades a pip or pipx installation in place. For older releases, run
+    `python -m pip install --upgrade parslet` or `pipx upgrade parslet` once.
+    Source checkouts are never changed by this command.
+
 2.  **For Developers (or to get the latest changes):**
 
     If you want to contribute or get the very latest code, you can install it from the source.
