@@ -20,12 +20,14 @@ def update() -> int:
         running_cli = Path(__file__).with_name("main_cli.py").resolve()
         if running_cli != installed_cli or dist.read_text("direct_url.json"):
             print(
-                "This is a source or direct install. Update it from its original source.",
+                "Source or direct install. Update it from its original source.",
                 file=sys.stderr,
             )
             return 2
     except metadata.PackageNotFoundError:
-        print("No installed Parslet package found; update your checkout.", file=sys.stderr)
+        print(
+            "No installed Parslet package found; update your checkout.", file=sys.stderr
+        )
         return 2
 
     prefix = Path(sys.prefix)
