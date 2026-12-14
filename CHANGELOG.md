@@ -5,8 +5,6 @@
 - Add `parslet update` for standard pip and pipx installations.
 - Preserve direct, editable, and externally managed installations.
 
-## Unreleased
-
 - Reworked ``--battery-mode`` into a live battery-aware execution policy with
   normal, low, and critical power bands.
 - Added configurable ``--battery-low`` and ``--battery-critical`` thresholds.
