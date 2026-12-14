@@ -2,13 +2,16 @@
 
 import json
 import sys
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
+
+from pytest import MonkeyPatch
 
 from parslet import updater
 
 
-def fake_distribution(monkeypatch, direct_url=None):
+def fake_distribution(monkeypatch: MonkeyPatch, direct_url: str | None = None) -> Mock:
     dist = Mock()
     dist.locate_file.return_value = updater.Path(updater.__file__).with_name(
         "main_cli.py"
@@ -23,7 +26,9 @@ def fake_distribution(monkeypatch, direct_url=None):
     return run
 
 
-def test_pip_update_uses_current_interpreter(monkeypatch, tmp_path):
+def test_pip_update_uses_current_interpreter(
+    monkeypatch: MonkeyPatch, tmp_path: Path
+) -> None:
     monkeypatch.setattr(sys, "prefix", str(tmp_path))
     run = fake_distribution(monkeypatch)
     assert updater.update() == 0
@@ -34,13 +39,15 @@ def test_pip_update_uses_current_interpreter(monkeypatch, tmp_path):
     )
 
 
-def test_direct_install_is_not_changed(monkeypatch):
+def test_direct_install_is_not_changed(monkeypatch: MonkeyPatch) -> None:
     run = fake_distribution(monkeypatch, direct_url='{"dir_info":{"editable":true}}')
     assert updater.update() == 2
     run.assert_not_called()
 
 
-def test_pipx_update_uses_original_home(monkeypatch, tmp_path):
+def test_pipx_update_uses_original_home(
+    monkeypatch: MonkeyPatch, tmp_path: Path
+) -> None:
     prefix = tmp_path / "venvs" / "parslet"
     prefix.mkdir(parents=True)
     (prefix / "pipx_metadata.json").write_text(
@@ -54,7 +61,9 @@ def test_pipx_update_uses_original_home(monkeypatch, tmp_path):
     assert run.call_args.kwargs["env"]["PIPX_HOME"] == str(tmp_path)
 
 
-def test_externally_managed_install_is_not_changed(monkeypatch, tmp_path):
+def test_externally_managed_install_is_not_changed(
+    monkeypatch: MonkeyPatch, tmp_path: Path
+) -> None:
     (tmp_path / "EXTERNALLY-MANAGED").touch()
     monkeypatch.setattr(sys, "prefix", str(tmp_path))
     monkeypatch.setattr(sys, "base_prefix", str(tmp_path))
