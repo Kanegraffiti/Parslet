@@ -9,8 +9,10 @@
   <title>Welcome to Parslet &mdash; Parslet 0.6.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/parslet-docs.css?v=f5d6caaa" />
 
   
+    <link rel="shortcut icon" href="_static/parslet-mark.svg"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=b8503983"></script>
@@ -26,7 +28,7 @@
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+        <div class="wy-side-nav-search"  style="background: #203b73" >
 
           
           
@@ -71,7 +73,7 @@
       </div>
     </nav>
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu"  style="background: #203b73" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
           <a href="#">Parslet</a>
       </nav>
@@ -93,6 +95,42 @@
              
   <section id="welcome-to-parslet">
 <h1>Welcome to Parslet<a class="headerlink" href="#welcome-to-parslet" title="Link to this heading"></a></h1>
+<div class="parslet-hero docutils container">
+<p class="parslet-eyebrow">Local-first Python workflows</p>
+<p class="parslet-display">Run the whole workflow, right where you are.</p>
+<p>Build small Python tasks, connect their outputs, and let Parslet run
+them in the right order. Start on a laptop, a Raspberry Pi, or Android
+with Termux. Local workflows don’t need a cloud service.</p>
+<div class="parslet-actions docutils container">
+<p><a class="reference internal" href="install.html"><span class="doc">Install Parslet</span></a>
+<a class="reference internal" href="cli.html"><span class="doc">Browse commands</span></a></p>
+</div>
+</div>
+<div class="parslet-quickstart docutils container">
+<p class="parslet-card-title">Try a workflow</p>
+<p>After installing Parslet and opening a source checkout, preview the
+example graph without running its task bodies:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>parslet<span class="w"> </span>run<span class="w"> </span>examples/hello.py<span class="w"> </span>--simulate
+</pre></div>
+</div>
+</div>
+<div class="parslet-pathways docutils container">
+<div class="parslet-card docutils container">
+<p class="parslet-card-title">Write your first workflow</p>
+<p>Learn how tasks, futures and dependencies fit together.</p>
+<p><a class="reference internal" href="usage.html"><span class="doc">Walk through an example</span></a></p>
+</div>
+<div class="parslet-card docutils container">
+<p class="parslet-card-title">Run on battery power</p>
+<p>Configure power bands and keep essential tasks eligible.</p>
+<p><a class="reference internal" href="battery_mode.html"><span class="doc">Explore battery mode</span></a></p>
+</div>
+<div class="parslet-card docutils container">
+<p class="parslet-card-title">Make runs observable</p>
+<p>Preview graphs, render diagrams, or capture timings and context.</p>
+<p><a class="reference internal" href="exporting.html"><span class="doc">See export options</span></a></p>
+</div>
+</div>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
 <ul>
