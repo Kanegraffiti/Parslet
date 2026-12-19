@@ -25,13 +25,13 @@ Parslet is designed for a world where not everyone has a supercomputer or a perf
 *   A farmer using a Raspberry Pi to monitor a solar-powered irrigation system.
 *   A developer in a bustling city, prototyping an app on their phone while on the go.
 
-In these situations, you can't rely on the cloud. Workflows need to run **offline** and be **mindful of battery life**. Parslet is lightweight, works offline by default, and even has a **battery-saver mode** to keep you running longer.
+In these situations, you can't rely on the cloud. Workflows need to run **offline** and be **mindful of battery life**. Parslet is lightweight, can run local workflows offline, and even has a **battery-saver mode** to keep you running longer.
 
 ## The Three Big Ideas in Parslet
 
 There are just three core concepts you need to know.
 
-#### 1. The Task (`@parslet_task`)
+### 1. The Task (`@parslet_task`)
 
 A task is just a regular Python function. You just add `@parslet_task` on top to let Parslet know it's a step in your workflow.
 
@@ -44,7 +44,7 @@ def add(a, b):
     return a + b
 ```
 
-#### 2. The "IOU" Note (`ParsletFuture`)
+### 2. The "IOU" Note (`ParsletFuture`)
 
 Here's the cool part. When you *call* a task, it doesn't run right away. Instead, it gives you back a placeholder, like an IOU note. We call this a **`ParsletFuture`**.
 
@@ -56,7 +56,7 @@ This IOU note is a promise that the result will be available *in the future*, on
 future_result = add(3, 4)
 ```
 
-#### 3. The Workflow (Connecting the Dots)
+### 3. The Workflow (Connecting the Dots)
 
 You create your workflow by passing the IOU from one task as an input to another. This is how you tell Parslet the order of your steps.
 

@@ -1,242 +1,88 @@
-# Parslet Installation Guide
+# Install and update Parslet
 
-This guide provides instructions for installing Parslet. The recommended method for most users is to install the package directly from PyPI using `pip`. For developers who wish to contribute or use the very latest version, instructions for installing from source are also provided.
+Parslet 0.6.3 needs Python 3.11 or newer. A normal installation does not need a database, API key or remote service. Installing or updating from PyPI needs package access; compatible local workflows can run without internet once installed.
 
----
+## Linux, macOS and Windows
 
-## Recommended Installation (from PyPI)
-
-This is the simplest and fastest way to get Parslet.
-
-### On Linux, Windows, or macOS
-
-Open your terminal and run:
-```bash
-pip install parslet
-```
-
-### On Android (via Termux)
-
-Open Termux and run:
-```bash
-pip install parslet
-```
-> **Note:** Some features, like generating PNG images of workflows (`--export-png`), may require you to install Graphviz separately. In Termux, you can do this with `pkg install graphviz`.
-
-After installation, you can verify it by running:
-```bash
-parslet --help
-```
-
----
-
-## Installation for Developers (from Source)
-
-If you want to modify the code or contribute to Parslet, you should install it from the source code.
-
-The general process for all platforms is:
-1. Install prerequisite system tools (like Git and Python).
-2. Clone the Parslet repository from GitHub.
-3. Set up a Python virtual environment (highly recommended).
-4. Install the required Python packages for development.
-5. Install Parslet itself in "editable" mode.
-
----
-
-### Android (via Termux)
-
-Termux is a powerful terminal emulator for Android that provides a Linux-like environment, making it a perfect home for Parslet development.
-
-**Step 1: Install and Update Termux**
-
-If you haven't already, install Termux from F-Droid for the most up-to-date version. After installing, open Termux and update the package lists:
+A virtual environment keeps Parslet separate from the system Python. On Linux or macOS:
 
 ```bash
-pkg update -y && pkg upgrade -y
-```
-
-**Step 2: Install Core Tools**
-
-Install Python, Git, and essential build tools. These are needed to clone the repository and build some of Parslet's Python dependencies.
-
-```bash
-pkg install python git clang libjpeg-turbo libpng graphviz -y
-```
-
-**Step 3: Set Up Storage Access**
-
-To allow Termux to access files on your phone's storage (e.g., in your `Downloads` or `Documents` folder), run:
-
-```bash
-termux-setup-storage
-```
-
-**Step 4: Clone the Parslet Repository**
-
-Navigate to a directory where you want to store the project and clone it from GitHub.
-
-```bash
-# Example: cloning into your shared Documents folder
-cd storage/shared/Documents
-git clone https://github.com/Kanegraffiti/Parslet.git
-cd Parslet
-```
-
-**Step 5: Set Up Virtual Environment and Install**
-
-Create a virtual environment, activate it, and install the dependencies.
-
-```bash
-# Create the virtual environment
-python -m venv .venv
-
-# Activate it (you must do this in every new session)
-source .venv/bin/activate
-
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Install Parslet in editable mode
-pip install -e .
-```
-
-**Step 6: Verify Installation**
-
-Check that the `parslet` command is available:
-
-```bash
-parslet --help
-```
-
-You are now ready to develop Parslet on Android!
-
----
-
-### Linux (Debian/Ubuntu)
-
-**Step 1: Install Core Tools**
-
-Open your terminal and install Python, Git, and the necessary build tools using `apt`.
-
-```bash
-sudo apt update
-sudo apt install -y python3 python3-venv python3-pip git build-essential libjpeg-dev zlib1g-dev graphviz
-```
-
-**Step 2: Clone the Parslet Repository**
-
-```bash
-git clone https://github.com/Kanegraffiti/Parslet.git
-cd Parslet
-```
-
-**Step 3: Set Up Virtual Environment and Install**
-
-```bash
-# Create the virtual environment
 python3 -m venv .venv
-
-# Activate it
 source .venv/bin/activate
-
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Install Parslet in editable mode
-pip install -e .
-```
-
-**Step 4: Verify Installation**
-
-```bash
+python -m pip install parslet
 parslet --help
 ```
 
----
+On Windows (PowerShell), you can use the virtual environment without activating it:
 
-### Linux (Fedora/CentOS/RHEL)
-
-**Step 1: Install Core Tools**
-
-Open your terminal and install Python, Git, and build tools using `dnf` or `yum`.
-
-```bash
-# For Fedora
-sudo dnf install -y python3 python3-pip git gcc-c++ libjpeg-turbo-devel zlib-devel graphviz
-
-# For CentOS/RHEL
-sudo yum install -y python3 python3-pip git gcc-c++ libjpeg-turbo-devel zlib-devel graphviz
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install parslet
+.\.venv\Scripts\parslet.exe --help
 ```
 
-**Step 2: Clone the Parslet Repository**
+If you already use pipx, `pipx install parslet` is another option. Make sure the pipx command directory is on your PATH.
+
+## Android with Termux
+
+Keep the virtual environment in Termux's private home directory, not Android shared storage. Start with a current Termux installation and its own Python and pip:
+
+```bash
+pkg update
+pkg install python
+cd ~
+python -m venv .parslet-venv
+source .parslet-venv/bin/activate
+python -m pip install parslet
+parslet --help
+```
+
+The package uses native dependencies such as Pillow and psutil. If a dependency has no compatible wheel for your Termux/Android build, pip may need to compile it. Read the first dependency error before adding packages; a typical Pillow source build needs `clang`, `make`, `pkg-config`, `libjpeg-turbo` and `libpng`. Do not replace Termux's system pip by running an unrestricted pip upgrade.
+
+Graphviz is optional for ordinary runs and previews. Install `graphviz` with your system package manager (`pkg install graphviz` in Termux), or use the [Graphviz downloads](https://graphviz.org/download/) page, before exporting PNGs.
+
+## Update an existing installation
+
+For a supported PyPI installation on 0.6.3 or newer, run:
+
+```bash
+parslet update
+```
+
+This uses the pip belonging to the running Python or `pipx upgrade parslet` for a supported pipx environment. For a version that does not yet have the updater, bootstrap the upgrade with `python -m pip install --upgrade parslet` inside the original environment or `pipx upgrade parslet`. Externally managed installs must be updated with their package manager; editable or direct installs must be updated from the source you installed. The command does not update workflow files or Git checkouts.
+
+To check the installed version in the same Python environment:
+
+```bash
+python -c "from importlib.metadata import version; print(version('parslet'))"
+```
+
+## Install from a source checkout
+
+The CLI examples and tests in this guide assume a copy of the repository. Set up a virtual environment as above, then run:
 
 ```bash
 git clone https://github.com/Kanegraffiti/Parslet.git
 cd Parslet
+python -m pip install -e .
+parslet run examples/hello.py
 ```
 
-**Step 3: Set Up Virtual Environment and Install**
+For project tests, install the dependencies in `requirements-dev.txt` and use `python -m pytest` from the repository root.
+
+## Install without internet
+
+On an online machine with the **same platform, CPU architecture and Python version** as the offline target, collect Parslet and its wheels. Copy the whole `wheelhouse` folder using a flash drive or another local transfer:
 
 ```bash
-# Create the virtual environment
-python3 -m venv .venv
-
-# Activate it
-source .venv/bin/activate
-
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Install Parslet in editable mode
-pip install -e .
+python -m pip download --only-binary=:all: --dest wheelhouse parslet==0.6.3
 ```
 
-**Step 4: Verify Installation**
+In the offline machine's virtual environment:
 
 ```bash
+python -m pip install --no-index --find-links=wheelhouse parslet==0.6.3
 parslet --help
 ```
 
----
-
-### Windows
-
-For Windows, we recommend using **Git Bash**, which is included with Git for Windows, as it provides a Unix-like shell environment.
-
-**Step 1: Install Git for Windows**
-
-Download and install [Git for Windows](https://git-scm.com/download/win). This will also provide you with the **Git Bash** terminal.
-
-**Step 2: Install Python**
-
-Download and install the latest Python version from the [official Python website](https://www.python.org/downloads/windows/). **Important:** During installation, make sure to check the box that says "Add Python to PATH".
-
-**Step 3: Install Graphviz (for PNG export)**
-
-The `--export-png` feature requires Graphviz.
-1. Download and run the installer from the [Graphviz download page](https://graphviz.org/download/).
-2. Add the Graphviz `bin` directory to your system's PATH environment variable. The default path is usually `C:\Program Files\Graphviz\bin`.
-
-**Step 4: Clone and Install Parslet**
-
-Open **Git Bash** and follow these steps.
-
-```bash
-# Clone the repository
-git clone https://github.com/Kanegraffiti/Parslet.git
-cd Parslet
-
-# Create and activate the virtual environment
-python -m venv .venv
-source .venv/Scripts/activate
-
-# Install dependencies and Parslet
-pip install -r requirements.txt
-pip install -e .
-```
-
-**Step 5: Verify Installation**
-
-```bash
-parslet --help
-```
+If the download cannot find wheels for a matching native dependency (common on Termux), that folder is not yet a complete offline installer. Build the missing wheels in a matching online environment before transferring them. Desktop wheels do not substitute for Android wheels.

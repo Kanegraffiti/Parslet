@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parslet Installation Guide &mdash; Parslet 0.6.3 documentation</title>
+  <title>Install and update Parslet &mdash; Parslet 0.6.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
@@ -45,33 +45,26 @@
               <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">Introduction: What is Parslet, Really?</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Parslet Installation Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#recommended-installation-from-pypi">Recommended Installation (from PyPI)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#on-linux-windows-or-macos">On Linux, Windows, or macOS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#on-android-via-termux">On Android (via Termux)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#installation-for-developers-from-source">Installation for Developers (from Source)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#android-via-termux">Android (via Termux)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#linux-debian-ubuntu">Linux (Debian/Ubuntu)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#linux-fedora-centos-rhel">Linux (Fedora/CentOS/RHEL)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#windows">Windows</a></li>
-</ul>
-</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Install and update Parslet</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#linux-macos-and-windows">Linux, macOS and Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#android-with-termux">Android with Termux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#update-an-existing-installation">Update an existing installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-a-source-checkout">Install from a source checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-without-internet">Install without internet</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="usage.html">Usage: Your First Parslet Workflow</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples.html">Parslet Recipes: Real-World Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Parslet workflow examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="use_cases.html">Real-World Use Cases</a></li>
-<li class="toctree-l1"><a class="reference internal" href="cli.html">Your Remote Control: The Parslet CLI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Parslet command-line reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tasks.html">What Are Parslet Tasks?</a></li>
 <li class="toctree-l1"><a class="reference internal" href="battery_mode.html">Running on Fumes? Use Battery-Saver Mode!</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting.html">Exporting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting.html">Exporting graphs and execution reports</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Architecture</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="architecture.html">The Parslet Engine: How It All Fits Together</a></li>
-<li class="toctree-l1"><a class="reference internal" href="security.html">Security Sentries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="security.html">Running workflows safely</a></li>
 <li class="toctree-l1"><a class="reference internal" href="compatibility.html">Compatibility Layer</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Development</span></p>
@@ -96,7 +89,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Parslet Installation Guide</li>
+      <li class="breadcrumb-item active">Install and update Parslet</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/install.md.txt" rel="nofollow"> View page source</a>
       </li>
@@ -106,199 +99,76 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="parslet-installation-guide">
-<h1>Parslet Installation Guide<a class="headerlink" href="#parslet-installation-guide" title="Link to this heading"></a></h1>
-<p>This guide provides instructions for installing Parslet. The recommended method for most users is to install the package directly from PyPI using <code class="docutils literal notranslate"><span class="pre">pip</span></code>. For developers who wish to contribute or use the very latest version, instructions for installing from source are also provided.</p>
-<hr class="docutils" />
-<section id="recommended-installation-from-pypi">
-<h2>Recommended Installation (from PyPI)<a class="headerlink" href="#recommended-installation-from-pypi" title="Link to this heading"></a></h2>
-<p>This is the simplest and fastest way to get Parslet.</p>
-<section id="on-linux-windows-or-macos">
-<h3>On Linux, Windows, or macOS<a class="headerlink" href="#on-linux-windows-or-macos" title="Link to this heading"></a></h3>
-<p>Open your terminal and run:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>parslet
-</pre></div>
-</div>
-</section>
-<section id="on-android-via-termux">
-<h3>On Android (via Termux)<a class="headerlink" href="#on-android-via-termux" title="Link to this heading"></a></h3>
-<p>Open Termux and run:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>parslet
-</pre></div>
-</div>
-<blockquote>
-<div><p><strong>Note:</strong> Some features, like generating PNG images of workflows (<code class="docutils literal notranslate"><span class="pre">--export-png</span></code>), may require you to install Graphviz separately. In Termux, you can do this with <code class="docutils literal notranslate"><span class="pre">pkg</span> <span class="pre">install</span> <span class="pre">graphviz</span></code>.</p>
-</div></blockquote>
-<p>After installation, you can verify it by running:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>parslet<span class="w"> </span>--help
-</pre></div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
-<section id="installation-for-developers-from-source">
-<h2>Installation for Developers (from Source)<a class="headerlink" href="#installation-for-developers-from-source" title="Link to this heading"></a></h2>
-<p>If you want to modify the code or contribute to Parslet, you should install it from the source code.</p>
-<p>The general process for all platforms is:</p>
-<ol class="arabic simple">
-<li><p>Install prerequisite system tools (like Git and Python).</p></li>
-<li><p>Clone the Parslet repository from GitHub.</p></li>
-<li><p>Set up a Python virtual environment (highly recommended).</p></li>
-<li><p>Install the required Python packages for development.</p></li>
-<li><p>Install Parslet itself in “editable” mode.</p></li>
-</ol>
-<hr class="docutils" />
-<section id="android-via-termux">
-<h3>Android (via Termux)<a class="headerlink" href="#android-via-termux" title="Link to this heading"></a></h3>
-<p>Termux is a powerful terminal emulator for Android that provides a Linux-like environment, making it a perfect home for Parslet development.</p>
-<p><strong>Step 1: Install and Update Termux</strong></p>
-<p>If you haven’t already, install Termux from F-Droid for the most up-to-date version. After installing, open Termux and update the package lists:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pkg<span class="w"> </span>update<span class="w"> </span>-y<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pkg<span class="w"> </span>upgrade<span class="w"> </span>-y
-</pre></div>
-</div>
-<p><strong>Step 2: Install Core Tools</strong></p>
-<p>Install Python, Git, and essential build tools. These are needed to clone the repository and build some of Parslet’s Python dependencies.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pkg<span class="w"> </span>install<span class="w"> </span>python<span class="w"> </span>git<span class="w"> </span>clang<span class="w"> </span>libjpeg-turbo<span class="w"> </span>libpng<span class="w"> </span>graphviz<span class="w"> </span>-y
-</pre></div>
-</div>
-<p><strong>Step 3: Set Up Storage Access</strong></p>
-<p>To allow Termux to access files on your phone’s storage (e.g., in your <code class="docutils literal notranslate"><span class="pre">Downloads</span></code> or <code class="docutils literal notranslate"><span class="pre">Documents</span></code> folder), run:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>termux-setup-storage
-</pre></div>
-</div>
-<p><strong>Step 4: Clone the Parslet Repository</strong></p>
-<p>Navigate to a directory where you want to store the project and clone it from GitHub.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example: cloning into your shared Documents folder</span>
-<span class="nb">cd</span><span class="w"> </span>storage/shared/Documents
-git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Kanegraffiti/Parslet.git
-<span class="nb">cd</span><span class="w"> </span>Parslet
-</pre></div>
-</div>
-<p><strong>Step 5: Set Up Virtual Environment and Install</strong></p>
-<p>Create a virtual environment, activate it, and install the dependencies.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create the virtual environment</span>
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-
-<span class="c1"># Activate it (you must do this in every new session)</span>
+  <section id="install-and-update-parslet">
+<h1>Install and update Parslet<a class="headerlink" href="#install-and-update-parslet" title="Link to this heading"></a></h1>
+<p>Parslet 0.6.3 needs Python 3.11 or newer. A normal installation does not need a database, API key or remote service. Installing or updating from PyPI needs package access; compatible local workflows can run without internet once installed.</p>
+<section id="linux-macos-and-windows">
+<h2>Linux, macOS and Windows<a class="headerlink" href="#linux-macos-and-windows" title="Link to this heading"></a></h2>
+<p>A virtual environment keeps Parslet separate from the system Python. On Linux or macOS:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-
-<span class="c1"># Install Python dependencies</span>
-pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-
-<span class="c1"># Install Parslet in editable mode</span>
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>parslet
+parslet<span class="w"> </span>--help
 </pre></div>
 </div>
-<p><strong>Step 6: Verify Installation</strong></p>
-<p>Check that the <code class="docutils literal notranslate"><span class="pre">parslet</span></code> command is available:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>parslet<span class="w"> </span>--help
+<p>On Windows (PowerShell), you can use the virtual environment without activating it:</p>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">py</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">parslet</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">parslet</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-help</span>
 </pre></div>
 </div>
-<p>You are now ready to develop Parslet on Android!</p>
+<p>If you already use pipx, <code class="docutils literal notranslate"><span class="pre">pipx</span> <span class="pre">install</span> <span class="pre">parslet</span></code> is another option. Make sure the pipx command directory is on your PATH.</p>
 </section>
-<hr class="docutils" />
-<section id="linux-debian-ubuntu">
-<h3>Linux (Debian/Ubuntu)<a class="headerlink" href="#linux-debian-ubuntu" title="Link to this heading"></a></h3>
-<p><strong>Step 1: Install Core Tools</strong></p>
-<p>Open your terminal and install Python, Git, and the necessary build tools using <code class="docutils literal notranslate"><span class="pre">apt</span></code>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3<span class="w"> </span>python3-venv<span class="w"> </span>python3-pip<span class="w"> </span>git<span class="w"> </span>build-essential<span class="w"> </span>libjpeg-dev<span class="w"> </span>zlib1g-dev<span class="w"> </span>graphviz
+<section id="android-with-termux">
+<h2>Android with Termux<a class="headerlink" href="#android-with-termux" title="Link to this heading"></a></h2>
+<p>Keep the virtual environment in Termux’s private home directory, not Android shared storage. Start with a current Termux installation and its own Python and pip:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pkg<span class="w"> </span>update
+pkg<span class="w"> </span>install<span class="w"> </span>python
+<span class="nb">cd</span><span class="w"> </span>~
+python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.parslet-venv
+<span class="nb">source</span><span class="w"> </span>.parslet-venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>parslet
+parslet<span class="w"> </span>--help
 </pre></div>
 </div>
-<p><strong>Step 2: Clone the Parslet Repository</strong></p>
+<p>The package uses native dependencies such as Pillow and psutil. If a dependency has no compatible wheel for your Termux/Android build, pip may need to compile it. Read the first dependency error before adding packages; a typical Pillow source build needs <code class="docutils literal notranslate"><span class="pre">clang</span></code>, <code class="docutils literal notranslate"><span class="pre">make</span></code>, <code class="docutils literal notranslate"><span class="pre">pkg-config</span></code>, <code class="docutils literal notranslate"><span class="pre">libjpeg-turbo</span></code> and <code class="docutils literal notranslate"><span class="pre">libpng</span></code>. Do not replace Termux’s system pip by running an unrestricted pip upgrade.</p>
+<p>Graphviz is optional for ordinary runs and previews. Install <code class="docutils literal notranslate"><span class="pre">graphviz</span></code> with your system package manager (<code class="docutils literal notranslate"><span class="pre">pkg</span> <span class="pre">install</span> <span class="pre">graphviz</span></code> in Termux), or use the <a class="reference external" href="https://graphviz.org/download/">Graphviz downloads</a> page, before exporting PNGs.</p>
+</section>
+<section id="update-an-existing-installation">
+<h2>Update an existing installation<a class="headerlink" href="#update-an-existing-installation" title="Link to this heading"></a></h2>
+<p>For a supported PyPI installation on 0.6.3 or newer, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>parslet<span class="w"> </span>update
+</pre></div>
+</div>
+<p>This uses the pip belonging to the running Python or <code class="docutils literal notranslate"><span class="pre">pipx</span> <span class="pre">upgrade</span> <span class="pre">parslet</span></code> for a supported pipx environment. For a version that does not yet have the updater, bootstrap the upgrade with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--upgrade</span> <span class="pre">parslet</span></code> inside the original environment or <code class="docutils literal notranslate"><span class="pre">pipx</span> <span class="pre">upgrade</span> <span class="pre">parslet</span></code>. Externally managed installs must be updated with their package manager; editable or direct installs must be updated from the source you installed. The command does not update workflow files or Git checkouts.</p>
+<p>To check the installed version in the same Python environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from importlib.metadata import version; print(version('parslet'))"</span>
+</pre></div>
+</div>
+</section>
+<section id="install-from-a-source-checkout">
+<h2>Install from a source checkout<a class="headerlink" href="#install-from-a-source-checkout" title="Link to this heading"></a></h2>
+<p>The CLI examples and tests in this guide assume a copy of the repository. Set up a virtual environment as above, then run:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Kanegraffiti/Parslet.git
 <span class="nb">cd</span><span class="w"> </span>Parslet
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+parslet<span class="w"> </span>run<span class="w"> </span>examples/hello.py
 </pre></div>
 </div>
-<p><strong>Step 3: Set Up Virtual Environment and Install</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create the virtual environment</span>
-python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-
-<span class="c1"># Activate it</span>
-<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-
-<span class="c1"># Install Python dependencies</span>
-pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-
-<span class="c1"># Install Parslet in editable mode</span>
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-</pre></div>
-</div>
-<p><strong>Step 4: Verify Installation</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>parslet<span class="w"> </span>--help
-</pre></div>
-</div>
+<p>For project tests, install the dependencies in <code class="docutils literal notranslate"><span class="pre">requirements-dev.txt</span></code> and use <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pytest</span></code> from the repository root.</p>
 </section>
-<hr class="docutils" />
-<section id="linux-fedora-centos-rhel">
-<h3>Linux (Fedora/CentOS/RHEL)<a class="headerlink" href="#linux-fedora-centos-rhel" title="Link to this heading"></a></h3>
-<p><strong>Step 1: Install Core Tools</strong></p>
-<p>Open your terminal and install Python, Git, and build tools using <code class="docutils literal notranslate"><span class="pre">dnf</span></code> or <code class="docutils literal notranslate"><span class="pre">yum</span></code>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># For Fedora</span>
-sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>git<span class="w"> </span>gcc-c++<span class="w"> </span>libjpeg-turbo-devel<span class="w"> </span>zlib-devel<span class="w"> </span>graphviz
-
-<span class="c1"># For CentOS/RHEL</span>
-sudo<span class="w"> </span>yum<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>git<span class="w"> </span>gcc-c++<span class="w"> </span>libjpeg-turbo-devel<span class="w"> </span>zlib-devel<span class="w"> </span>graphviz
+<section id="install-without-internet">
+<h2>Install without internet<a class="headerlink" href="#install-without-internet" title="Link to this heading"></a></h2>
+<p>On an online machine with the <strong>same platform, CPU architecture and Python version</strong> as the offline target, collect Parslet and its wheels. Copy the whole <code class="docutils literal notranslate"><span class="pre">wheelhouse</span></code> folder using a flash drive or another local transfer:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>download<span class="w"> </span>--only-binary<span class="o">=</span>:all:<span class="w"> </span>--dest<span class="w"> </span>wheelhouse<span class="w"> </span><span class="nv">parslet</span><span class="o">==</span><span class="m">0</span>.6.3
 </pre></div>
 </div>
-<p><strong>Step 2: Clone the Parslet Repository</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Kanegraffiti/Parslet.git
-<span class="nb">cd</span><span class="w"> </span>Parslet
+<p>In the offline machine’s virtual environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-index<span class="w"> </span>--find-links<span class="o">=</span>wheelhouse<span class="w"> </span><span class="nv">parslet</span><span class="o">==</span><span class="m">0</span>.6.3
+parslet<span class="w"> </span>--help
 </pre></div>
 </div>
-<p><strong>Step 3: Set Up Virtual Environment and Install</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create the virtual environment</span>
-python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-
-<span class="c1"># Activate it</span>
-<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-
-<span class="c1"># Install Python dependencies</span>
-pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-
-<span class="c1"># Install Parslet in editable mode</span>
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-</pre></div>
-</div>
-<p><strong>Step 4: Verify Installation</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>parslet<span class="w"> </span>--help
-</pre></div>
-</div>
-</section>
-<hr class="docutils" />
-<section id="windows">
-<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h3>
-<p>For Windows, we recommend using <strong>Git Bash</strong>, which is included with Git for Windows, as it provides a Unix-like shell environment.</p>
-<p><strong>Step 1: Install Git for Windows</strong></p>
-<p>Download and install <a class="reference external" href="https://git-scm.com/download/win">Git for Windows</a>. This will also provide you with the <strong>Git Bash</strong> terminal.</p>
-<p><strong>Step 2: Install Python</strong></p>
-<p>Download and install the latest Python version from the <a class="reference external" href="https://www.python.org/downloads/windows/">official Python website</a>. <strong>Important:</strong> During installation, make sure to check the box that says “Add Python to PATH”.</p>
-<p><strong>Step 3: Install Graphviz (for PNG export)</strong></p>
-<p>The <code class="docutils literal notranslate"><span class="pre">--export-png</span></code> feature requires Graphviz.</p>
-<ol class="arabic simple">
-<li><p>Download and run the installer from the <a class="reference external" href="https://graphviz.org/download/">Graphviz download page</a>.</p></li>
-<li><p>Add the Graphviz <code class="docutils literal notranslate"><span class="pre">bin</span></code> directory to your system’s PATH environment variable. The default path is usually <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\Graphviz\bin</span></code>.</p></li>
-</ol>
-<p><strong>Step 4: Clone and Install Parslet</strong></p>
-<p>Open <strong>Git Bash</strong> and follow these steps.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Clone the repository</span>
-git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Kanegraffiti/Parslet.git
-<span class="nb">cd</span><span class="w"> </span>Parslet
-
-<span class="c1"># Create and activate the virtual environment</span>
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-<span class="nb">source</span><span class="w"> </span>.venv/Scripts/activate
-
-<span class="c1"># Install dependencies and Parslet</span>
-pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-</pre></div>
-</div>
-<p><strong>Step 5: Verify Installation</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>parslet<span class="w"> </span>--help
-</pre></div>
-</div>
-</section>
+<p>If the download cannot find wheels for a matching native dependency (common on Termux), that folder is not yet a complete offline installer. Build the missing wheels in a matching online environment before transferring them. Desktop wheels do not substitute for Android wheels.</p>
 </section>
 </section>
 
