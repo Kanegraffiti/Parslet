@@ -50,6 +50,77 @@ Any tasks that were waiting for the failed task's result will be automatically s
 
 If you try to get the result of a skipped task, Parslet will raise a friendly ``UpstreamTaskFailedError`` to let you know what happened.
 
-**Pro-Tip:** If you're running a long workflow, use the ``--checkpoint-file`` option. This tells Parslet to save a record of every task that finishes successfully. If the workflow gets interrupted, you can just run it again, and it will pick up right where it left off.
 
 For a friendly, step-by-step example, check out ``examples/hello.py``. For a more real-world pipeline, see ``examples/text_cleaner.py``.
+
+Task settings
+-------------
+
+``@parslet_task`` accepts options when a task needs more than the defaults:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 37 63
+
+   * - Settings
+     - Purpose
+   * - ``name``, ``allow_redefine``
+     - Choose a registry name and explicitly permit replacing that name.
+       The old ``protected`` option is deprecated.
+   * - ``retries``, ``retry_delay_s``
+     - Give an eligible failed task additional attempts, with an optional
+       delay in seconds. Use retries carefully for tasks with side effects.
+   * - ``cache``, ``version``
+     - Store and reuse results for matching task names, inputs and versions.
+       Caching is off by default; bump the version when task logic changes.
+   * - ``contexts``
+     - Require named conditions before this task starts. A new run is needed
+       after a deferred task's conditions change.
+   * - ``battery_sensitive``, ``energy_cost``, ``qos``, ``degradable``
+     - Control battery checks and opt-in power policy; see :doc:`battery_mode`.
+   * - ``allow_shell``
+     - Permit a trusted task to invoke shell helpers. See :doc:`security`.
+   * - ``remote``, ``deadline_s``
+     - Metadata for hybrid helpers and energy-aware ordering respectively.
+       They do not make the ordinary CLI run distributed or enforce a timeout.
+
+Build dependencies by passing futures into other tasks, not by supplying
+a list of names with the placeholder ``dependencies`` option.
+
+Caching, retries and interrupted runs
+-------------------------------------
+
+.. code-block:: python
+
+   from parslet import parslet_task
+
+   @parslet_task(cache=True, version="2", retries=1, retry_delay_s=0.5)
+   def scale_reading(value):
+       return value * 5
+
+Cache entries live in ``~/.parslet/cache`` or ``PARSLET_CACHE_DIR``.
+Use ``parslet cache list`` to inspect them, and ``parslet cache clear``
+to delete cached entries. Use ``--no-cache`` or set ``PARSLET_NO_CACHE``
+to a non-empty value to disable the cache. Cached results are pickled; use
+a directory you control. Only cache tasks whose results are safe to reuse
+and whose correctness does not depend on rerunning side effects. The runner
+can reuse a cache hit before checking live task admission, so do not use
+caching as a way to enforce a context requirement.
+
+The ``DAGRunner(checkpoint_file=...)`` Python option records task statuses.
+It is not a general-purpose resume mechanism: the runner does not restore
+return values for skipped nodes. It is not exposed as a CLI flag. Design
+long-running tasks to be rerunnable and explicitly save important outputs.
+
+Context scenes
+--------------
+
+All entries in a task's ``contexts`` list must match. Parslet detects
+``network.online``, ``network.offline``, ``security.vpn``,
+``power.ac``, ``power.battery``, ``time.day``, ``time.night``,
+``time.weekend`` and ``time.office_hours`` (device local time).
+Use a battery test such as ``battery>=60``, or prefix a context with
+``!`` to require that it be inactive. Battery comparisons cannot succeed
+without a reading. Enable your own tags with repeated ``--context``
+options, a comma-separated ``PARSLET_CONTEXTS`` variable, or
+``ContextOracle.register_detector()`` in Python.

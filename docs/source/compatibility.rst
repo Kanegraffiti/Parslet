@@ -78,3 +78,16 @@ Caveats
 * The generated code targets local execution and requires further tuning for
   distributed or HPC environments.
 * Always review the converted source before relying on it in production.
+
+
+Running selected tasks through Parsl
+------------------------------------
+
+For hybrid orchestration, install the Parsl extra
+(``python -m pip install 'parslet[parsl]'``), then import
+``execute_hybrid`` from ``parslet.hybrid``. The helper returns the
+outputs of the terminal futures you pass it and uses Parsl for tasks
+marked ``@parslet_task(remote=True)``. The default Parsl executor still
+runs on the local machine. Provide a Parsl ``Config`` for a configured
+remote backend; the normal ``parslet run`` command does not dispatch
+tasks to it.

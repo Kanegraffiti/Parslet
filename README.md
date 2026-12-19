@@ -68,7 +68,7 @@ Ready to try it? You can be up and running in less than a minute.
 
 1.  **Install It:**
 
-    The easiest way to install Parslet is directly from PyPI.
+    The easiest way to install Parslet is directly from PyPI. Use Python 3.11 or newer.
 
     ```bash
     pip install parslet
@@ -150,9 +150,9 @@ Parslet is small, but it's packed with neat features for real-world use.
 -   **Works Offline:** Your automated workflows run even without an internet connection. See the [examples](docs/examples.md).
 -   **Rations Power Intelligently:** `--battery-mode` monitors changing power conditions, reduces local concurrency, and defers optional expensive work while preserving urgent tasks. Charging and unsupported devices remain unrestricted. Read about [battery mode](docs/source/battery_mode.rst).
 -   **Smart About Resources:** It automatically checks your device's CPU and memory to run smoothly without crashing. The [AdaptivePolicy](docs/policy.md) adjusts workers on the fly.
--   **DEFCON:** Parslet's built-in safety layer. It prevents tasks from calling shell commands or accessing the network in ways you did not explicitly allow, so a buggy or malicious task cannot damage your device or leak data. Use `@parslet_task(allow_shell=True)` only when needed. Learn more in the [security notes](docs/technical-overview.md).
+-   **DEFCON:** Parslet's built-in safety layer. These safeguards help when running trusted workflows; they are not a sandbox. See [Running workflows safely](docs/source/security.rst).
 -   **Plays Well with Others:** If you ever move to a big server, Parslet has tools to convert your recipes to run on powerful systems like Parsl or Dask. See [compatibility](docs/compatibility.md).
--   **Made for Termux:** We use it and test it on Android phones, so you know it'll work. Check the [install guide](docs/install.md).
+-   **Made for Termux:** We use it and test it on Android phones, with dependencies that can vary by device. Check the [install guide](docs/source/install.md).
 -   **Concierge Mode & Context Scenes:** `parslet run --concierge` gives you a luxury pre-flight briefing, live context audit, and a polished post-run ledger. Combine it with `@parslet_task(contexts=[...])` to ensure tasks only run when the right battery, network, or time-of-day scene is active.
 
 -   **Parallel by default:** Independent tasks run side-by-side whenever dependencies allow, so multi-core phones/tablets finish faster.
@@ -200,7 +200,7 @@ With parallel execution, total runtime is near ~2s (+overhead), not ~4s, because
 
 Parslet can generate a picture of your workflow (a "DAG") to help you see how your tasks are connected. This is great for debugging and documentation.
 
-To use this feature, you need to have **Graphviz** installed on your system.
+For a terminal preview, use `parslet run my_first_workflow.py --simulate`. A PNG export needs **Graphviz**; see the [export guide](docs/source/exporting.rst).
 
 ---
 
@@ -222,22 +222,7 @@ Parslet 0.6.1 introduces **Concierge Mode**, a premium orchestration experience 
 -   **Manual Overrides:** Activate ad-hoc scenes with `parslet run my_flow.py --context evening --context wifi`. You can also set a `PARSLET_CONTEXTS="evening,wifi"` environment variable or programmatically enable custom detectors using `ContextOracle`.
 -   **Concierge Runbook:** Need a paper trail? Add `--concierge-runbook runbook.json` and Parslet will record the complete itinerary, task metadata, and execution timings in a JSON dossier.
 
-This combination gives Parslet the runway to outclass traditional mobile automation apps—every run feels bespoke, intentional, and enterprise ready.
-
--   **On Linux (Debian/Ubuntu):** `sudo apt install graphviz`
--   **On Linux (Fedora):** `sudo dnf install graphviz`
--   **On Android (Termux):** `pkg install graphviz`
--   **On Windows:** Download and run the installer from the [official Graphviz website](https://graphviz.org/download/) and make sure to add it to your system's PATH.
-
-You will also need the `pydot` Python package, which is included in `requirements.txt`.
-
-Once Graphviz is installed, you can use the `--export-png` flag with the `run` command:
-
-```bash
-parslet run my_first_workflow.py --export-png my_workflow.png
-```
-
-This will create an image file named `my_workflow.png` showing your workflow.
+A deferred task will not wake up later within the same run. Run the workflow again when its context is active. For stats and runbooks, omit `--monitor` and `--simulate`.
 
 ---
 
@@ -255,7 +240,7 @@ We've written down everything you need to know in a simple, friendly way.
 
 -   [**See All Features (Full Documentation)**](https://parslet.readthedocs.io/en/latest/)
 -   [**How It Really Works (Architecture)**](https://parslet.readthedocs.io/en/latest/architecture.html)
--   [**The Remote Control (CLI Commands)**](https://parslet.readthedocs.io/en/latest/usage.html)
+-   [**The Remote Control (CLI Commands)**](https://parslet.readthedocs.io/en/latest/cli.html)
 
 ---
 

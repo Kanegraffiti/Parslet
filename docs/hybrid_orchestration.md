@@ -1,47 +1,30 @@
-# Getting the Best of Both Worlds (Hybrid Recipes)
+# Hybrid execution
 
-Imagine you're cooking a big meal. You can chop the vegetables on your own kitchen counter (your phone or laptop), but you have access to a giant, super-fast pizza oven at your friend's house for the main course.
+`parslet.hybrid.execute_hybrid` is an experimental Python helper. It runs
+ordinary tasks locally and sends tasks marked `remote=True` to an optional
+Parsl backend. This is separate from the ordinary `parslet run` command.
 
-Wouldn't it be great if you could write one recipe that says, "Chop these veggies here, but send the pizza over to the fast oven"?
-
-That's exactly what **Hybrid Orchestration** is!
-
-Parslet lets you create a single recipe where some tasks run locally on your device, while others are sent off to be run by its "big brother," Parsl, on a more powerful computer.
-
-### How Does It Work?
-
-We have a special helper tool called `execute_hybrid`. You just mark which
-tasks should use the "fast oven" (Parsl) by decorating them with
-`remote=True` and then run your workflow.
-
-Here’s what that looks like:
+Install the Parsl extra with `python -m pip install 'parslet[parsl]'`.
+The default configuration runs Parsl on local threads; it does not send work
+to a remote machine without a suitable Parsl configuration.
 
 ```python
-from parslet import parslet_task, execute_hybrid
+from parslet import parslet_task
+from parslet.hybrid import execute_hybrid
 
-# This is a simple task we want to run on our own device.
 @parslet_task
-def chop_veggies():
-    print("Chopping veggies on my local device...")
-    return 1
+def prepare():
+    return 2
 
-# This is a bigger task we want to send to the powerful computer.
 @parslet_task(remote=True)
-def bake_pizza(ingredient):
-    # This part of the code will actually run on the remote machine!
-    print("Baking the pizza in the super-fast oven!")
-    return ingredient + 1
+def calculate(value):
+    return value * 3
 
 if __name__ == "__main__":
-    # We create our recipe as usual...
-    veggies_iou = chop_veggies()
-    pizza_iou = bake_pizza(veggies_iou)
-
-    # ...and when we run it, `execute_hybrid` automatically sends
-    # the remote task to Parsl.
-    results = execute_hybrid([pizza_iou])
-
-    print(f"The final result is: {results}")
+    print(execute_hybrid([calculate(prepare())]))
 ```
 
-The `execute_hybrid` tool is intentionally simple. It handles sending the right tasks to the right place for you. It's the perfect starting point for creating amazing recipes that span from your phone all the way to the cloud!
+This example returns `[6]` using the default configuration. Review your
+Parsl configuration and data handling before running tasks on another
+machine. See the [compatibility guide](source/compatibility.rst) for simpler
+runtime adapters and source conversion.
