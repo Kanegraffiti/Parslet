@@ -6,7 +6,7 @@ Import the core symbols directly from the package:
 from parslet import parslet_task, DAG, DAGRunner, ParsletFuture
 ```
 
-These four names form Parslet's stable public API.
+These are the main workflow building blocks. See the [task guide](source/tasks.rst) and [CLI reference](source/cli.rst) for more.
 
 ## Command-line execution
 

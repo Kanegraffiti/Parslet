@@ -5,5 +5,5 @@ This example loads a local CSV file, drops empty rows, classifies them by a simp
 Run it with:
 
 ```bash
-parslet run examples/csv_clean_classify.py
+parslet run examples/csv_clean_classify/workflow.py
 ```

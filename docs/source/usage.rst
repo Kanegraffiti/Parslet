@@ -12,7 +12,7 @@ Think of tasks as the individual steps in a recipe. In Parslet, a task is just a
 
 When you call a decorated function, it doesn't run right away. Instead, it gives you back a ``ParsletFuture`` object—think of it as an IOU or a ticket for a result that will be ready later. You then create your workflow by passing these IOUs from one task to another.
 
-Every workflow script needs a ``main()`` function that tells Parslet where the workflow ends. It should return a list of the final IOUs you care about.
+A workflow script uses a ``main()`` function, or one function marked with ``@parslet_workflow`` if there is no ``main()``. You can also select a function explicitly with ``parslet run my_package.workflow:build``. It should return a list of the final IOUs you care about.
 
 Here’s what a super simple workflow looks like:
 
@@ -43,12 +43,13 @@ To bring your workflow to life, you use the ``parslet run`` command from your te
    parslet run path/to/your/workflow.py
 
 When you run this, Parslet:
+
 1.  Reads your Python file.
 2.  Calls your ``main()`` function to understand the workflow.
 3.  Figures out the right order to run the tasks.
-4.  Runs the tasks and prints the final result for you.
+4.  Runs the tasks and reports execution status. Print or save results in your own tasks.
 
-**Did your workflow get interrupted?** No worries. If you run it with the ``--checkpoint-file`` option, Parslet remembers which tasks finished, so you can resume right where you left off.
+For reusable results from pure tasks, see caching in :doc:`tasks`. The CLI does not resume a complete interrupted workflow.
 
 Being Smart with Resources
 --------------------------
@@ -77,7 +78,7 @@ For more command-line options, like exporting a picture of your workflow, check 
 Curate Context Scenes
 ---------------------
 
-Parslet tasks can now declare *context scenes* that must be active before they run. It's the same power you'd expect from Tasker, but native to your Python code.
+Parslet tasks can now declare *context scenes* that must be active before they run. Use them when a task should start only if a particular condition is true.
 
 .. code-block:: python
 
@@ -87,6 +88,6 @@ Parslet tasks can now declare *context scenes* that must be active before they r
    def luxury_sync(data: dict) -> None:
        upload_to_vault(data)
 
-Use ``parslet run workflow.py --context home --context vpn`` to manually activate scenes, or rely on Parslet's detectors for network, VPN, power source, and time-of-day. Any task whose context is not satisfied is marked ``DEFERRED`` and safely skipped until conditions improve.
+Use ``parslet run workflow.py --context home --context vpn`` to manually activate scenes, or rely on Parslet's detectors for network, VPN, power source, and time-of-day. Any task whose context is not satisfied is marked ``DEFERRED`` for this run; start a new run when the conditions change.
 
 Activate ``--concierge`` for a pre-flight briefing and ``--concierge-runbook`` for a JSON dossier containing the itinerary, context evaluations, and runtimes.

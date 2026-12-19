@@ -16,6 +16,6 @@ Here are a few simple tips to make your Parslet recipes extra robust.
 
 -   **Check the Report Card:** After a recipe runs, you can use `DAGRunner.get_task_benchmarks()` to see a "report card" for all your tasks. It will show you which ones succeeded, which ones failed, and how long they took. It's a great way to see what's going on!
 
--   **Save Your Progress!** This is a big one. If you're running a long recipe, use the `--checkpoint-file <some_file_name.json>` command. This tells Parslet to write down every step it finishes. If your recipe gets interrupted (maybe your battery dies or you lose your connection), you can just run it again with the same command. Parslet will read the file and pick up right where it left off, skipping all the steps that were already done.
+-   **Make long tasks safe to rerun.** Save outputs as you go and opt into caching only for reusable results. Version 0.6.3 has no CLI resume option; see [task settings](source/tasks.rst).
 
 -   **Network Detective:** Parslet is smart enough to check if you have an internet connection. If it sees you're offline or that you're using a VPN, it will print a friendly warning. This can be a lifesaver for figuring out why a task that needs the internet might have failed!

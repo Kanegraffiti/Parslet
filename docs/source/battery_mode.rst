@@ -31,6 +31,10 @@ decision at startup. Its default power bands are:
      - Normal
      - Run normally
 
+``--battery-low`` and ``--battery-critical`` accept whole percentages with
+``0 <= critical < low <= 100``. These bands are an additional policy on top
+of the normal device-based worker ceiling.
+
 The last rule is important on desktops, servers, and devices that do not
 provide battery telemetry: missing information never causes Parslet to slow
 down unexpectedly. If the device is connected to power, even a very low
@@ -74,17 +78,20 @@ not be deferred automatically.
 What if I Still Need to Go a Little Faster?
 -------------------------------------------
 
-You're still in control! If you want to use battery-saver mode but still want to run, say, two tasks at a time, you can. Just tell Parslet how many "workers" (assistant chefs) you want it to use.
+Use ``--max-workers`` to lower the normal ceiling. Battery mode may reduce
+it further; this flag does not guarantee that many workers concurrently.
 
 .. code-block:: bash
 
    parslet run my_recipe.py --battery-mode --max-workers 2
 
 ``--force-battery`` bypasses both battery-sensitive task checks and battery
-mode rationing. Battery mode does not pause arbitrary work that is already
+mode rationing, but does not override explicit battery contexts. Separately,
+``battery_sensitive=True`` skips a task below 20% when a reading is available,
+even if battery mode is off, unless ``--force-battery`` is used. Battery mode does not pause arbitrary work that is already
 running; it controls worker concurrency and whether new tasks may start.
 
 Battery mode doesn't turn off any of Parslet's other features. You can still
-save progress with checkpointing, visualize the workflow, and inspect logs.
+cache reusable results, visualize the workflow, and inspect logs.
 
 To see all the other commands you can use, check out our guide to the :doc:`cli` (the "remote control").

@@ -1,5 +1,5 @@
 How Fast Is Parslet? (Our Benchmark Results)
-===========================================
+============================================
 
 We know that being lightweight and easy to use is great, but you also want your recipes to run efficiently. So, how does Parslet stack up against its "big brothers," Parsl and Dask?
 

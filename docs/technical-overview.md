@@ -41,7 +41,7 @@ This is the part of Parslet you talk to from your command line. It's the friendl
 -   It takes your order (like `parslet run my_recipe.py`).
 -   It finds your recipe file and gives it to the other workers.
 -   It tells the Head Chef to start cooking.
--   When everything is done, it shows you the final results and the Chef's report card (the benchmarks).
+-   Use `--export-stats` to write task statuses and timings. Task return values are not printed automatically.
 
 ### The Journey of a Recipe: From Your Keyboard to a Result
 
@@ -59,12 +59,12 @@ So, what happens step-by-step when you type `parslet run my_recipe.py`?
     -   Once it has the ingredients, it gives the step to one of its assistant chefs to run.
     -   When a step is done, the Chef updates the IOU with the result or an error.
 7.  **All Done!** Once the final IOU is ready, the Head Chef tells the Front Counter.
-8.  **Here's Your Food!** The Front Counter prints the final results and a summary of how everything went.
+8.  **Here's Your Food!** Print or save outputs in your tasks, or read the results from their futures when using the Python API.
 
 ### Special Features, Explained Simply
 
 -   **Being Smart About Your Phone:** The Head Chef is smart. Before it starts, it checks your phone's CPU and battery. If you use `--battery-mode`, it tells its assistant chefs to take it easy to save power.
--   **Saving Your Progress:** If you use `--checkpoint-file`, the Head Chef writes down every single step it completes. If the recipe gets interrupted, it can pick up right where it left off.
+-   **Caching:** Cache reusable task results or save workflow outputs explicitly. See [task settings](source/tasks.rst) for the Python checkpoint option and its limits.
 -   **Security Guards:** Parslet has a "DEFCON" security system. It scans your code for anything obviously dangerous, checks for tampering, and can safely handle crashes without bringing down the whole system.
 -   **Speaking Other Languages:** Parslet knows that other tools like Dask and Parsl exist. It has a built-in translator (`parslet convert`) that can rewrite recipes from those tools into a Parslet recipe you can run right away.
 

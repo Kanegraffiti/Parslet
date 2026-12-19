@@ -1,18 +1,18 @@
 # Getting Started: Your First Parslet Recipe
 
-> **Are you brand new to Parslet?** We recommend reading our friendly [Introduction to Parslet](./introduction.md) first to get the big picture!
+> **Are you brand new to Parslet?** We recommend reading our friendly [Introduction to Parslet](source/introduction.md) first to get the big picture!
 
 This guide will walk you through creating your very first automated recipe (we call it a "workflow").
 
 ### Step 1: Installing Parslet
 
-Before you can write a recipe, you need to install Parslet. The recommended way is using `pip`. For detailed, platform-specific instructions, please see our complete [Installation Guide](./install.html).
+Before you can write a recipe, you need to install Parslet. The recommended way is using `pip`. For detailed, platform-specific instructions, please see our complete [Installation Guide](source/install.md).
 
 ### Step 2: Writing Your First Recipe
 
 A Parslet recipe is just a plain Python file. The magic happens with a special note called a decorator (`@parslet_task`) that you add to your functions.
 
-Every recipe also needs a `main()` function. This is the starting point that tells Parslet how all your steps connect.
+Start with a `main()` function, or use a single `@parslet_workflow` entry. This is the starting point that tells Parslet how all your steps connect.
 
 Let's create a file called `my_recipe.py` and add the following:
 
@@ -77,14 +77,7 @@ One of Parslet's superpowers is that it helps you "graduate" to bigger tools whe
 
     Each command performs an AST rewrite and produces a new file with a `_parslet.py`, `_parsl.py`, or `_dask.py` suffix. The converter currently supports pure Python `@python_app` tasks and `dask.delayed` graphs and is intended for local execution—complex data staging or provider settings are out of scope.
 
-### Never Lose Your Work! (Resuming Recipes)
+### Running again after interruption
 
-Imagine you're running a recipe that takes a long time, and your battery dies halfway through. So frustrating!
-
-Parslet has a "checkpoint" feature to save you. Just add `--checkpoint-file` when you run your recipe:
-
-```bash
-parslet run my_long_recipe.py --checkpoint-file my_progress.json
-```
-
-Parslet will now keep a record of every step it finishes. If it gets interrupted, just run the exact same command again. Parslet will read your progress file and cleverly skip all the steps that are already done, picking up right where it left off. It's a real lifesaver!
+Save important outputs explicitly. Use caching for reusable task results, not
+as a promise to resume an entire workflow. See the [task guide](source/tasks.rst).
