@@ -69,3 +69,23 @@ The ``solar_scheduling.py`` use case demonstrates this.
        parslet run use_cases/solar_scheduling.py
 
 3.  **Check the results:** A new directory will be created in ``Parslet_Results/`` containing a ``schedule.json`` file with the average efficiency and a recommended action (e.g., "clean" or "ok").
+
+Website handover check with Termux Toolkit
+-----------------------------------------
+
+From a Parslet source checkout, pass an exact project directory to the
+workflow. Install a trusted version of TTK with the JSON mode from
+`TTK PR #21 <https://github.com/Kanegraffiti/Termux-toolkit/pull/21>`_
+or later and confirm that ``ttk`` is on your PATH. The
+``1.0.0a1`` PyPI wheel does not have JSON mode.
+
+.. code-block:: bash
+
+   PARSLET_HANDOVER_PROJECT=./client-site parslet run use_cases/website_handover.py --offline
+
+The workflow compares the names in ``.env.example`` with those in ``.env``.
+It prints missing names only, or explains why it could not run. It does not
+validate values, modify the project, install dependencies or start a server.
+A missing setting is a finding in the report, not a failed Parslet task.
+The TTK command works without network access; Parslet's ``--offline``
+flag does not sandbox external programs.
